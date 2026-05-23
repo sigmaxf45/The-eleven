@@ -1,0 +1,513 @@
+<!Daftar klub sepak bola Eropa (Inggris, Spanyol, Italia, Jerman, dll) - HTML/CSS/JS statis html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>⚽ Daftar Klub Bola Eropa | Football Europe List</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #1a472a 0%, #0e2a1a 100%);
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Kontainer utama */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header section */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: white;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #FFE6B0, #FFCD6D);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    /* Filter & aksi bar */
+    .action-bar {
+      background: rgba(255,255,240,0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      padding: 0.6rem 1.2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border: 1px solid rgba(255,215,120,0.4);
+    }
+
+    .search-box {
+      flex: 2;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 40px;
+      padding: 0.2rem 0.2rem 0.2rem 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 0.7rem 0;
+      font-size: 1rem;
+      outline: none;
+      background: transparent;
+    }
+
+    .search-box button {
+      background: #FFB347;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #2d2d15;
+    }
+
+    .search-box button:hover {
+      background: #ff9f1c;
+      transform: scale(0.96);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      background: rgba(0,0,0,0.4);
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #f9eec1;
+      cursor: pointer;
+      transition: 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .filter-btn.active {
+      background: #FFD966;
+      color: #1e3a2f;
+      box-shadow: 0 0 8px gold;
+    }
+
+    .filter-btn:hover {
+      background: #e6b422;
+      color: #1e2a1a;
+    }
+
+    /* Statistik kecil */
+    .stats {
+      background: rgba(0,0,0,0.5);
+      border-radius: 40px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #f7ecc7;
+    }
+
+    /* Grid klub */
+    .club-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    /* Kartu klub */
+    .club-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.25s ease-in-out;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.4);
+      cursor: pointer;
+      transform: translateY(0);
+      border: 1px solid rgba(255,215,0,0.3);
+    }
+
+    .club-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 35px -12px black;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #0F2B1D, #1D4F2B);
+      padding: 1rem 1.2rem;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 3px solid #f5bd42;
+    }
+
+    .club-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .country-badge {
+      background: #FFD966;
+      color: #1f3b2c;
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .card-body {
+      padding: 1rem 1.2rem 1.2rem;
+    }
+
+    .league-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      background: #f2eee5;
+      padding: 0.4rem 0.9rem;
+      border-radius: 60px;
+      width: fit-content;
+    }
+
+    .league-info span:first-child {
+      font-weight: bold;
+      color: #b45f1b;
+    }
+
+    .stadium {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #2c3e2f;
+      font-size: 0.85rem;
+      margin: 8px 0;
+    }
+
+    .founded {
+      font-size: 0.8rem;
+      color: #7f8c6b;
+      margin-top: 8px;
+      border-top: 1px dashed #ddd;
+      padding-top: 8px;
+    }
+
+    .no-result {
+      text-align: center;
+      font-size: 1.8rem;
+      color: #FDEBB3;
+      background: rgba(0,0,0,0.4);
+      padding: 3rem;
+      border-radius: 48px;
+      margin-top: 2rem;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      color: #c7e2c1;
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(255,215,0,0.3);
+      padding-top: 1.8rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem;
+      }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      .action-bar {
+        border-radius: 28px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filter-buttons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="hero">
+    <h1>
+      ⚽ Klub Bola Eropa
+      <span style="font-size: 2rem;">🇪🇺</span>
+    </h1>
+    <p>Jelajahi klub-klub legendaris dari berbagai liga top Eropa</p>
+  </div>
+
+  <div class="action-bar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Cari klub, stadion, atau kota..." autocomplete="off">
+      <button id="searchBtn">🔍 Cari</button>
+    </div>
+    <div class="filter-buttons" id="filterContainer">
+      <button data-filter="all" class="filter-btn active">🏆 Semua</button>
+      <button data-filter="Inggris" class="filter-btn">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inggris</button>
+      <button data-filter="Spanyol" class="filter-btn">🇪🇸 Spanyol</button>
+      <button data-filter="Italia" class="filter-btn">🇮🇹 Italia</button>
+      <button data-filter="Jerman" class="filter-btn">🇩🇪 Jerman</button>
+      <button data-filter="Prancis" class="filter-btn">🇫🇷 Prancis</button>
+      <button data-filter="Portugal" class="filter-btn">🇵🇹 Portugal</button>
+      <button data-filter="Belanda" class="filter-btn">🇳🇱 Belanda</button>
+    </div>
+    <div class="stats" id="statsDisplay">Menampilkan semua klub</div>
+  </div>
+
+  <div id="clubGridContainer" class="club-grid">
+    <!-- javascript akan render daftar klub disini -->
+    <div class="no-result" style="display: none;">✨ Memuat data...</div>
+  </div>
+  <footer>
+    <span>⚽ Database klub sepak bola Eropa | Data ilustrasi & fakta menarik</span>
+  </footer>
+</div>
+
+<script>
+  // ---------- DATA KLUB SEPAK BOLA EROPA (Lengkap & Menarik) ----------
+  const clubsData = [
+    // Inggris
+    { name: "Manchester United", country: "Inggris", league: "Premier League", stadium: "Old Trafford", founded: 1878, city: "Manchester" },
+    { name: "Liverpool", country: "Inggris", league: "Premier League", stadium: "Anfield", founded: 1892, city: "Liverpool" },
+    { name: "Arsenal", country: "Inggris", league: "Premier League", stadium: "Emirates Stadium", founded: 1886, city: "London" },
+    { name: "Chelsea", country: "Inggris", league: "Premier League", stadium: "Stamford Bridge", founded: 1905, city: "London" },
+    { name: "Manchester City", country: "Inggris", league: "Premier League", stadium: "Etihad Stadium", founded: 1880, city: "Manchester" },
+    { name: "Tottenham Hotspur", country: "Inggris", league: "Premier League", stadium: "Tottenham Hotspur Stadium", founded: 1882, city: "London" },
+    // Spanyol
+    { name: "Real Madrid", country: "Spanyol", league: "La Liga", stadium: "Santiago Bernabéu", founded: 1902, city: "Madrid" },
+    { name: "Barcelona", country: "Spanyol", league: "La Liga", stadium: "Camp Nou", founded: 1899, city: "Barcelona" },
+    { name: "Atletico Madrid", country: "Spanyol", league: "La Liga", stadium: "Cívitas Metropolitano", founded: 1903, city: "Madrid" },
+    { name: "Sevilla", country: "Spanyol", league: "La Liga", stadium: "Ramón Sánchez Pizjuán", founded: 1890, city: "Seville" },
+    { name: "Villarreal", country: "Spanyol", league: "La Liga", stadium: "Estadio de la Cerámica", founded: 1923, city: "Villarreal" },
+    // Italia
+    { name: "Juventus", country: "Italia", league: "Serie A", stadium: "Allianz Stadium", founded: 1897, city: "Turin" },
+    { name: "AC Milan", country: "Italia", league: "Serie A", stadium: "San Siro", founded: 1899, city: "Milan" },
+    { name: "Inter Milan", country: "Italia", league: "Serie A", stadium: "San Siro", founded: 1908, city: "Milan" },
+    { name: "Napoli", country: "Italia", league: "Serie A", stadium: "Diego Armando Maradona", founded: 1926, city: "Naples" },
+    { name: "AS Roma", country: "Italia", league: "Serie A", stadium: "Stadio Olimpico", founded: 1927, city: "Rome" },
+    // Jerman
+    { name: "Bayern Munich", country: "Jerman", league: "Bundesliga", stadium: "Allianz Arena", founded: 1900, city: "Munich" },
+    { name: "Borussia Dortmund", country: "Jerman", league: "Bundesliga", stadium: "Signal Iduna Park", founded: 1909, city: "Dortmund" },
+    { name: "RB Leipzig", country: "Jerman", league: "Bundesliga", stadium: "Red Bull Arena", founded: 2009, city: "Leipzig" },
+    { name: "Bayer Leverkusen", country: "Jerman", league: "Bundesliga", stadium: "BayArena", founded: 1904, city: "Leverkusen" },
+    // Prancis
+    { name: "Paris Saint-Germain", country: "Prancis", league: "Ligue 1", stadium: "Parc des Princes", founded: 1970, city: "Paris" },
+    { name: "Olympique Marseille", country: "Prancis", league: "Ligue 1", stadium: "Stade Vélodrome", founded: 1899, city: "Marseille" },
+    { name: "AS Monaco", country: "Prancis", league: "Ligue 1", stadium: "Stade Louis II", founded: 1924, city: "Monaco" },
+    { name: "Olympique Lyonnais", country: "Prancis", league: "Ligue 1", stadium: "Groupama Stadium", founded: 1950, city: "Lyon" },
+    // Portugal
+    { name: "Benfica", country: "Portugal", league: "Primeira Liga", stadium: "Estádio da Luz", founded: 1904, city: "Lisbon" },
+    { name: "Porto", country: "Portugal", league: "Primeira Liga", stadium: "Estádio do Dragão", founded: 1893, city: "Porto" },
+    { name: "Sporting CP", country: "Portugal", league: "Primeira Liga", stadium: "Estádio José Alvalade", founded: 1906, city: "Lisbon" },
+    // Belanda
+    { name: "Ajax Amsterdam", country: "Belanda", league: "Eredivisie", stadium: "Johan Cruijff ArenA", founded: 1900, city: "Amsterdam" },
+    { name: "PSV Eindhoven", country: "Belanda", league: "Eredivisie", stadium: "Philips Stadion", founded: 1913, city: "Eindhoven" },
+    { name: "Feyenoord", country: "Belanda", league: "Eredivisie", stadium: "De Kuip", founded: 1908, city: "Rotterdam" },
+    // Tambahan beberapa ikonik lagi (biar makin kaya)
+    { name: "West Ham United", country: "Inggris", league: "Premier League", stadium: "London Stadium", founded: 1895, city: "London" },
+    { name: "Valencia", country: "Spanyol", league: "La Liga", stadium: "Mestalla", founded: 1919, city: "Valencia" },
+    { name: "Lazio", country: "Italia", league: "Serie A", stadium: "Stadio Olimpico", founded: 1900, city: "Rome" },
+    { name: "Borussia Mönchengladbach", country: "Jerman", league: "Bundesliga", stadium: "Borussia-Park", founded: 1900, city: "Mönchengladbach" },
+    { name: "Stade Rennais", country: "Prancis", league: "Ligue 1", stadium: "Roazhon Park", founded: 1901, city: "Rennes" }
+  ];
+
+  // State
+  let currentFilter = "all";     // 'all' atau nama negara (Inggris, Spanyol, dll)
+  let currentSearchTerm = "";
+
+  // DOM elements
+  const gridContainer = document.getElementById("clubGridContainer");
+  const searchInput = document.getElementById("searchInput");
+  const searchBtn = document.getElementById("searchBtn");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const statsDisplay = document.getElementById("statsDisplay");
+
+  // Fungsi untuk merender klub berdasarkan filter & search
+  function renderClubList() {
+    // 1. Filter berdasarkan negara
+    let filteredClubs = [...clubsData];
+    if (currentFilter !== "all") {
+      filteredClubs = filteredClubs.filter(club => club.country === currentFilter);
+    }
+
+    // 2. Filter berdasarkan search (nama klub, stadion, kota)
+    if (currentSearchTerm.trim() !== "") {
+      const term = currentSearchTerm.trim().toLowerCase();
+      filteredClubs = filteredClubs.filter(club => 
+        club.name.toLowerCase().includes(term) ||
+        club.stadium.toLowerCase().includes(term) ||
+        club.city.toLowerCase().includes(term) ||
+        club.league.toLowerCase().includes(term)
+      );
+    }
+
+    // Update statistik
+    const totalShow = filteredClubs.length;
+    const baseTotal = clubsData.length;
+    let filterText = currentFilter === "all" ? "semua negara" : currentFilter;
+    if (currentSearchTerm) {
+      statsDisplay.innerHTML = `🔍 ${totalShow} klub ditemukan (dari ${baseTotal}) • filter: ${filterText} • kata kunci: "${currentSearchTerm}"`;
+    } else {
+      statsDisplay.innerHTML = `🏟️ Menampilkan ${totalShow} klub • ${filterText === "semua negara" ? "Seluruh Eropa" : filterText}`;
+    }
+
+    // Render kartu atau no result
+    if (filteredClubs.length === 0) {
+      gridContainer.innerHTML = `<div class="no-result">😔 Tidak ada klub yang cocok<br><span style="font-size:1rem;">Coba kata kunci atau filter lain!</span></div>`;
+      return;
+    }
+
+    // Generate HTML cards
+    let cardsHtml = "";
+    filteredClubs.forEach(club => {
+      // Mendapatkan emoji negara
+      let countryEmoji = "";
+      switch (club.country) {
+        case "Inggris": countryEmoji = "🏴󠁧󠁢󠁥󠁮󠁧󠁿"; break;
+        case "Spanyol": countryEmoji = "🇪🇸"; break;
+        case "Italia": countryEmoji = "🇮🇹"; break;
+        case "Jerman": countryEmoji = "🇩🇪"; break;
+        case "Prancis": countryEmoji = "🇫🇷"; break;
+        case "Portugal": countryEmoji = "🇵🇹"; break;
+        case "Belanda": countryEmoji = "🇳🇱"; break;
+        default: countryEmoji = "🏆";
+      }
+      
+      cardsHtml += `
+        <div class="club-card" data-club="${club.name}">
+          <div class="card-header">
+            <span class="club-name">${club.name}</span>
+            <span class="country-badge">${countryEmoji} ${club.country}</span>
+          </div>
+          <div class="card-body">
+            <div class="league-info">
+              <span>🏆 Liga:</span>
+              <span>${club.league}</span>
+            </div>
+            <div class="stadium">
+              🏟️ <strong>Stadion:</strong> ${club.stadium}
+            </div>
+            <div class="stadium">
+              📍 <strong>Kota:</strong> ${club.city}
+            </div>
+            <div class="founded">
+              📅 Didirikan: ${club.founded} • ⚽ tradisi Eropa
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    gridContainer.innerHTML = cardsHtml;
+
+    // Tambahkan event click pada kartu (optional: alert informasi tambahan)
+    document.querySelectorAll('.club-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        // mendapatkan nama klub dari dalam header
+        const clubNameElem = card.querySelector('.club-name');
+        if (clubNameElem) {
+          const nama = clubNameElem.innerText;
+          // cari data klub
+          const detailClub = filteredClubs.find(c => c.name === nama);
+          if(detailClub) {
+            alert(`✨ ${detailClub.name} ✨\n🏟️ ${detailClub.stadium}\n📍 ${detailClub.city}, ${detailClub.country}\n🏆 ${detailClub.league}\n📅 Berdiri ${detailClub.founded}`);
+          } else {
+            alert(`⚽ ${nama} - klub kebanggaan Eropa`);
+          }
+        }
+      });
+    });
+  }
+
+  // Fungsi untuk set filter aktif (UI)
+  function setActiveFilterButton(activeFilterValue) {
+    filterBtns.forEach(btn => {
+      const btnValue = btn.getAttribute("data-filter");
+      if (btnValue === activeFilterValue) {
+        btn.classList.add("active");
+      } else {
+        btn.classList.remove("active");
+      }
+    });
+  }
+
+  // Event listeners untuk filter
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const filterValue = btn.getAttribute("data-filter");
+      currentFilter = filterValue;
+      setActiveFilterButton(currentFilter);
+      // search tetap, namun render ulang dengan filter baru
+      renderClubList();
+    });
+  });
+
+  // Event search
+  function performSearch() {
+    currentSearchTerm = searchInput.value;
+    renderClubList();
+  }
+
+  searchBtn.addEventListener("click", performSearch);
+  searchInput.addEventListener("keyup", (e) => {
+    if (e.key === "Enter") {
+      performSearch();
+    }
+  });
+
+  // Tombol reset bisa dengan klik "Semua" filter + clear search? biarkan user fleksibel, 
+  // tapi kita tambahkan fitur: jika input dikosongkan & user tekan cari, dia akan reset search.
+  // Juga inisialisasi: tombol "Semua" juga akan mereset filter negara tetapi tidak menghapus search input secara otomatis.
+  // UX bagus: beri tombol tidak langsung hapus input, tapi user bisa hapus manual.
+  // optional: tambahkan event double click pada stats? tidak perlu, cukup.
+  
+  // Inisialisasi render pertama
+  renderClubList();
+
+  // Sedikit efek tambahan: tooltip friendly
+  console.log("⚽ European Football Clubs List - Siap digunakan!");
+</script>
+</body>
+</html>
